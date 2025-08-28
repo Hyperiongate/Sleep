@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>14-Day Shift Sleep/Wake Schedule</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+        }
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .day-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-left: 6px solid;
+            transition: transform 0.3s ease;
+        }
+        .day-card:hover {
+            transform: translateY(-5px);
+        }
+        .work-day {
+            border-left-color: #3498db;
+        }
+        .day-off {
+            border-left-color: #2ecc71;
+        }
+        .day-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .day-number {
+            background: #34495e;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        .day-info {
+            flex: 1;
+        }
+        .day-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .day-type {
+            font-size: 0.9em;
+            margin-top: 2px;
+        }
+        .work-day .day-type {
+            color: #3498db;
+            font-weight: bold;
+        }
+        .day-off .day-type {
+            color: #2ecc71;
+            font-weight: bold;
+        }
+        .schedule-section {
+            margin: 15px 0;
+        }
+        .schedule-title {
+            font-weight: bold;
+            color: #34495e;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        .schedule-title::before {
+            content: '';
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+            border-radius: 3px;
+        }
+        .work-schedule::before {
+            background: #f39c12;
+        }
+        .sleep-schedule::before {
+            background: #9b59b6;
+        }
+        .schedule-details {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.95em;
+        }
+        .time-highlight {
+            font-weight: bold;
+            color: #e74c3c;
+        }
+        .icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+        }
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+            margin-right: 8px;
+        }
+        .work-color {
+            background: #3498db;
+        }
+        .off-color {
+            background: #2ecc71;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 14-Day Shift Sleep/Wake Schedule</h1>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color work-color"></div>
+                <span>Work Day (6am-6pm)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color off-color"></div>
+                <span>Day Off</span>
+            </div>
+        </div>
+
+        <div class="schedule-grid">
+            <!-- Day 1 -->
+            <div class="day-card day-off">
+                <div class="day-header">
+                    <div class="day-number">1</div>
+                    <div class="day-info">
+                        <div class="day-name">Sunday</div>
+                        <div class="day-type">🏠 Day Off</div>
+                    </div>
+                </div>
+                <div class="schedule-section">
+                    <div class="schedule-title sleep-schedule">💤 Sleep Schedule</div>
+                    <div class="schedule-details">
+                        <strong>Bedtime:</strong> <span class="time-highlight">8:30 PM</span><br>
+                        <strong>Wake Up:</strong> <span class="time-highlight">4:30 AM (Monday)</span><br>
+                        <em>Preparing for 6:00 AM shift</em>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 2 -->
+            <div class="day-card work-day">
+                <div class="day-header">
+                    <div class="day-number">2</div>
+                    <div class="day-info">
+                        <div class="day-name">Monday</div>
+                        <div class="day-type">💼 Work Day</div>
+                    </div>
+                </div>
+                <div class="schedule-section">
+                    <div class="schedule-title work-schedule">⚡ Work Schedule</div>
+                    <div class="schedule-details">
+                        <strong>Shift:</strong> <span class="time-highlight">6:00 AM - 6:00 PM</span>
+                    </div>
+                </div>
+                <div class="schedule-section">
+                    <div class="schedule-title sleep-schedule">💤 Sleep Schedule</div>
+                    <div class="schedule-details">
+                        <strong>Bedtime:</strong> <span class="time-highlight">8:30 PM</span><br>
+                        <strong>Wake Up:</strong> <span class="time-highlight">4:30 AM (Tuesday)</span><br>
+                        <em>Preparing for 6:00 AM shift</em>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 3 -->
+            <div class="day-card work-day">
+                <div class="day-header">
+                    <div class="day-number">3</div>
+                    <div class="day-info">
+                        <div class="day-name">Tuesday</div>
+                        <div class="day-type">💼 Work Day</div>
+                    </div>
+                </div>
+                <div class="schedule-section">
+                    <div class="schedule-title work-schedule">⚡ Work Schedule</div>
+                    <div class="schedule-details">
+                        <strong>Shift:</strong> <span class="time-highlight">6:00 AM - 6:00 PM</span>
+                    </div>
+                </div>
+                <div class="schedule-section">
+                    <div class="schedule-title sleep-schedule">💤 Sleep Schedule</div>
+                    <div class="schedule-details">
+                        <strong>Bedtime:</strong> <span class="time-highlight">10:00 PM</span><br>
+                        <strong>Wake Up:</strong> <span class="time-highlight">6:00 AM (Wednesday)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 4 -->
+            <div class="day-card day-off">
+                <div class="day-header">
+                    <div class="day-number">4</div>
+                    <div class="day-info">
+                        <div class="day-name">Wednesday</div>
+                        <div class="day-type">🏠 Day Off</div>
+                    </div>
+                </div>
+                <div class="schedule-section">
+                    <div class="schedule-title sleep-schedule">💤 Sleep Schedule</div>
+                    <div class="schedule-details">
+                        <strong>Bedtime:</strong> <span class="time-highlight">10:00 PM</span><br>
+                        <strong>Wake Up:</strong> <span class="time-highlight">6:00 AM (Thursday)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 5 -->
+            <div class="day-card day-off">
+                <div class="day-header">
+                    <div class="day-number">5</div>
+                    <div class="day-info">
+                        <div class="day-name">Thursday</div>
+                        <div class="day-type">🏠 Day Off</div>
+                    </div>
+                </div>
+                <div class="schedule-section">
+                    <div class="schedule-title sleep-schedule">💤 Sleep Schedule</div>
+                    <div class="schedule-details">
+                        <strong>Bedtime:</strong> <span class="time-highlight">8:30 PM</span><br>
+                        <strong>Wake Up:</strong> <span class="time-highlight">4:30 AM (Friday)</span><br>
+                        <em>Preparing for 6:00 AM shift</em>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 6 -->
+            <div class="day-card work-day">
+                <div class="day-header">
+                    <div class="day-number">6</div>
+                    <div class="day-info">
+                        <div class="day-name">Friday</div>
+                        <div class="day-type">💼 Work Day</div>
+                    </div>
+                </div>
+                <div class="schedule-section">
+                    <div class="schedule-title work-schedule">⚡ Work Schedule</div>
+                    <div class="schedule-details">
+                        <strong>Shift:</strong> <span class="time-highlight">6:00 AM - 6:00 PM</span>
+                    </div>
+                </div>
+                <div class="schedule-section">
+                    <div class="schedule-title sleep-schedule">💤 Sleep Schedule</div>
+                    <div class="schedule-details">
+                        <strong>Bedtime:</strong> <span class="time-highlight">8:30 PM</span><br>
+                        <strong>Wake Up:</strong> <span class="time-highlight">4:30 AM (Saturday)</span><br>
+                        <em>Preparing for 6:00 AM shift</em>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 7 -->
+            <div class="day-card work-day">
+                <div class="day-header">
+                    <div class="day-number">7</div>
+                    <div class="day-info">
+                        <div class="day-name">Saturday</div>
+                        <div class="day-type">💼 Work Day</div>
+                    </div>
+                </div>
+                <div class="schedule-section">
+                    <div class="schedule-title work-schedule">⚡ Work Schedule</div>
+                    <div class="schedule-details">
+                        <strong>Shift:</strong> <span class="time-highlight">6:00 AM - 6:00 PM</span>
+                    </div>
+                </div>
+                <div class="schedule-section">
+                    <div class="schedule-title sleep-schedule">💤 Sleep Schedule</div>
+                    <div class="schedule-details">
+                        <strong>Bedtime:</strong> <span class="time-highlight">8:30 PM</span><br>
+                        <strong>Wake Up:</strong> <span class="time-highlight">4:30 AM (Sunday)</span><br>
+                        <em>Preparing for 6:00 AM shift</em>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 8 -->
+            <div class="day-card work-day">
+                <div class="day-header">
+                    <div class="day-number">8</div>
+                    <div class="day-info">
+                        <div class="day-name">Sunday</div>
+                        <div class="day-type">💼 Work Day</div>
+                    </div>
+                </div>
+                <div class="schedule-section">
+                    <div class="schedule-title work-schedule">⚡ Work Schedule</div>
+                    <div class="schedule-details">
+                        <strong>Shift:</strong> <span class="time-highlight">6:00 AM - 6:00 PM</span>
+                    </div>
+                </div>
+                <div class="schedule-section">
+                    <div class="schedule-title sleep-schedule">💤 Sleep Schedule</div>
+                    <div class="schedule-details">
+                        <strong>Bedtime:</strong> <span class="time-highlight">10:00 PM</span><br>
+                        <strong>Wake Up:</strong> <span class="time-highlight">6:00 AM (Monday)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 9 -->
+            <div class="day-card day-off">
+                <div class="day-header">
+                    <div class="day-number">9</div>
+                    <div class="day-info">
+                        <div class="day-name">Monday</div>
+                        <div class="day-type">🏠 Day Off</div>
+                    </div>
+                </div>
+                <div class="schedule-section">
+                    <div class="schedule-title sleep-schedule">💤 Sleep Schedule</div>
+                    <div class="schedule-details">
+                        <strong>Bedtime:</strong> <span class="time-highlight">10:00 PM</span><br>
+                        <strong>Wake Up:</strong> <span class="time-highlight">6:00 AM (Tuesday)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 10 -->
+            <div class="day-card day-off">
+                <div class="day-header">
+                    <div class="day-number">10</div>
+                    <div class="day-info">
+                        <div class="day-name">Tuesday</div>
+                        <div class="day-type">🏠 Day Off</div>
+                    </div>
+                </div>
+                <div class="schedule-section">
+                    <div class="schedule-title sleep-schedule">💤 Sleep Schedule</div>
+                    <div class="schedule-details">
+                        <strong>Bedtime:</strong> <span class="time-highlight">8:30 PM</span><br>
+                        <strong>Wake Up:</strong> <span class="time-highlight">4:30 AM (Wednesday)</span><br>
+                        <em>Preparing for 6:00 AM shift</em>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 11 -->
+            <div class="day-card work-day">
+                <div class="day-header">
+                    <div class="day-number">11</div>
+                    <div class="day-info">
+                        <div class="day-name">Wednesday</div>
+                        <div class="day-type">💼 Work Day</div>
+                    </div>
+                </div>
+                <div class="schedule-section">
+                    <div class="schedule-title work-schedule">⚡ Work Schedule</div>
+                    <div class="schedule-details">
+                        <strong>Shift:</strong> <span class="time-highlight">6:00 AM - 6:00 PM</span>
+                    </div>
+                </div>
+                <div class="schedule-section">
+                    <div class="schedule-title sleep-schedule">💤 Sleep Schedule</div>
+                    <div class="schedule-details">
+                        <strong>Bedtime:</strong> <span class="time-highlight">8:30 PM</span><br>
+                        <strong>Wake Up:</strong> <span class="time-highlight">4:30 AM (Thursday)</span><br>
+                        <em>Preparing for 6:00 AM shift</em>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 12 -->
+            <div class="day-card work-day">
+                <div class="day-header">
+                    <div class="day-number">12</div>
+                    <div class="day-info">
+                        <div class="day-name">Thursday</div>
+                        <div class="day-type">💼 Work Day</div>
+                    </div>
+                </div>
+                <div class="schedule-section">
+                    <div class="schedule-title work-schedule">⚡ Work Schedule</div>
+                    <div class="schedule-details">
+                        <strong>Shift:</strong> <span class="time-highlight">6:00 AM - 6:00 PM</span>
+                    </div>
+                </div>
+                <div class="schedule-section">
+                    <div class="schedule-title sleep-schedule">💤 Sleep Schedule</div>
+                    <div class="schedule-details">
+                        <strong>Bedtime:</strong> <span class="time-highlight">10:00 PM</span><br>
+                        <strong>Wake Up:</strong> <span class="time-highlight">6:00 AM (Friday)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 13 -->
+            <div class="day-card day-off">
+                <div class="day-header">
+                    <div class="day-number">13</div>
+                    <div class="day-info">
+                        <div class="day-name">Friday</div>
+                        <div class="day-type">🏠 Day Off</div>
+                    </div>
+                </div>
+                <div class="schedule-section">
+                    <div class="schedule-title sleep-schedule">💤 Sleep Schedule</div>
+                    <div class="schedule-details">
+                        <strong>Bedtime:</strong> <span class="time-highlight">10:00 PM</span><br>
+                        <strong>Wake Up:</strong> <span class="time-highlight">6:00 AM (Saturday)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 14 -->
+            <div class="day-card day-off">
+                <div class="day-header">
+                    <div class="day-number">14</div>
+                    <div class="day-info">
+                        <div class="day-name">Saturday</div>
+                        <div class="day-type">🏠 Day Off</div>
+                    </div>
+                </div>
+                <div class="schedule-section">
+                    <div class="schedule-title sleep-schedule">💤 Sleep Schedule</div>
+                    <div class="schedule-details">
+                        <strong>Bedtime:</strong> <span class="time-highlight">10:00 PM</span><br>
+                        <strong>Wake Up:</strong> <span class="time-highlight">6:00 AM (Sunday)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
